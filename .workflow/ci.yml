@@ -14,3 +14,26 @@ stages:
   - name: Build
     displayName: CI2镜像构建
     steps:
+      - step: Init docker swarm
+        displayName: 初始化docker swarm
+        commands:
+          - docker swarm init || true
+          - docker node update --label-add='name=linux-1' $(docker node ls -q)
+      - step: Build docker images and deploy      
+        displayName: 构建主镜像并部署
+        commands:
+          - docker compose -f ./docker-compose.ci.yml up -d
+      - step: Checkout
+        displayName: 检查服务
+        commands:
+          - for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000 > /dev/null 2>&1; then
+              echo "服务已就绪"
+              exit 0
+            fi
+              echo "第 $i 次检测失败，2 秒后重试..."
+              sleep 2
+              done
+              echo "靶场在 60 秒内未就绪，输出容器日志："
+              docker compose logs --tail=200
+              exit 1

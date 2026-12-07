@@ -1,0 +1,1 @@
+import{$ as t,u as f}from"./main-BAuaDYhP.js";function s(e){e.preventDefault(),f({title:"重置CTF?",body:"确定要重置你的CTFd实例吗？",success:function(){t("#reset-ctf-form").off("submit").submit()}})}t(()=>{t("#reset-ctf-form").submit(s)});

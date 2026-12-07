@@ -191,8 +191,8 @@ $(() => {
     }).then(function (data) {
       if (data.success) {
         ezToast({
-          title: "Success",
-          body: "Your challenge has been updated!",
+          title: "成功",
+          body: "你的题目更新了!",
         });
       }
     });

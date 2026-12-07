@@ -99,7 +99,7 @@ class DockerUtils:
         )
 
         dns = []
-        containers = get_config("whale:docker_auto_connect_containers", "mindactfd-frpc-1").split(",")
+        containers = get_config("whale:docker_auto_connect_containers", "mindactfd-frpc").split(",")
         for c in containers:
             if not c:
                 continue
@@ -158,7 +158,7 @@ class DockerUtils:
 
         networks = DockerUtils.client.networks.list(names=[whale_id])
         if len(networks) > 0:
-            auto_containers = get_config("whale:docker_auto_connect_containers", "mindactfd-frpc-1").split(",")
+            auto_containers = get_config("whale:docker_auto_connect_containers", "mindactfd-frpc").split(",")
             redis_util = CacheProvider(app=current_app)
             for network in networks:
                 for container in auto_containers:

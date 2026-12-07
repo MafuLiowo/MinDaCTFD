@@ -1,5 +1,8 @@
 services:
   ctfd:
+    image: mindactfd
+    container_name: mindactfd
+    pull_policy: build
     build:
       context: .
       dockerfile: Dockerfile-mirror
@@ -35,6 +38,7 @@ services:
 
   nginx:
     image: nginx:stable
+    container_name: mindactfd-nginx
     restart: always
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf
@@ -45,6 +49,7 @@ services:
 
   db:
     image: mariadb:10.11
+    container_name: mindactfd-db
     restart: always
     environment:
       - MARIADB_ROOT_PASSWORD=ctfd
@@ -61,6 +66,7 @@ services:
 
   cache:
     image: redis:4
+    container_name: mindactfd-cache
     restart: always
     volumes:
     - .data/redis:/data
@@ -69,6 +75,7 @@ services:
 
   frps:
     image: glzjin/frp:latest
+    container_name: mindactfd-frps
     restart: always
     volumes:
       - ./frp:/conf/
@@ -88,6 +95,7 @@ services:
 
   frpc:
     image: glzjin/frp:latest
+    container_name: mindactfd-frpc
     restart: always
     volumes:
       - ./frp:/conf/
